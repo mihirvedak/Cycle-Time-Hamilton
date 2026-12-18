@@ -4,6 +4,11 @@ All calls are made server-side from `frontend/src/services/iosense.ts`. The brow
 talks to this app's own routes (`/api/auth/*`, `/api/rows`); the IOsense user ID that
 authenticates data calls is kept in an httpOnly cookie (`frontend/src/auth/session.ts`).
 
+The app is shown embedded inside the IOsense portal (the platform allows framing only by
+`https://iosense.io`), so the session cookie is `SameSite=None; Secure; Partitioned`. A
+`SameSite=Lax` cookie is dropped by browsers in that embedded frame, which sends every visit
+back to the token page.
+
 Hosts: connector `IOSENSE_BASE_URL` (default `https://connector.iosense.io`), data service
 `IOSENSE_DATA_URL` (default `https://datads.iosense.io`).
 
